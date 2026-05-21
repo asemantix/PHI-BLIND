@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Φ Blind — Noise, not Signal. La messagerie asémantique post-quantique · PHI</title>
+<meta name="description" content="Φ Blind : Noise, not Signal. La messagerie qui n'envoie pas de messages — vos conversations sont indistinguables du bruit. Asémantique, post-quantique native, avec preuve cryptographique d'effacement par BLACKBOX. Brevetée en France.">
+<meta name="keywords" content="Φ Blind, messagerie asémantique, Noise not Signal, alternative Signal, alternative Threema, messagerie post-quantique, BLACKBOX effacement prouvé, Inline-Offline, asémanticité brevetée, CAMELEON, OCTOPUS, PHI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --navy: #0e1c35;
+    --navy-deep: #08111f;
+    --gold: #c8a84b;
+    --gold-deep: #8b6914;
+    --gold-light: #e2c87a;
+    --paper: #fafaf7;
+    --paper-soft: #f4f1e8;
+    --ink: #1d2330;
+    --ink-muted: #6c7384;
+    --rule: rgba(200, 168, 75, 0.3);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --font-sans: 'IBM Plex Sans', -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--navy);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════ */
+  /* TOP ACTIONS                                                              */
+  /* ════════════════════════════════════════════════════════════════════════ */
+  .top-actions {
+    position: fixed;
+    top: 24px;
+    right: 32px;
+    z-index: 100;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .top-back {
+    background: rgba(250, 250, 247, 0.85);
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 12px 22px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    transition: all 0.2s;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .top-back:hover { color: var(--gold-deep); border-color: var(--gold); }
+  .top-cta {
+    background: var(--navy);
+    color: var(--paper);
+    text-decoration: none;
+    padding: 12px 22px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: background 0.2s;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .top-cta:hover { background: var(--navy-deep); }
+  .top-cta .phi-cta {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-left: 4px;
+    letter-spacing: 0;
+    color: var(--gold-light);
+  }
+  @media (max-width: 720px) {
+    .top-actions { top: 16px; right: 16px; gap: 8px; }
+    .top-back, .top-cta { padding: 10px 16px; font-size: 0.62rem; letter-spacing: 0.15em; }
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════ */
+  /* HERO — BASELINE CHOC                                                     */
+  /* ════════════════════════════════════════════════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 48px 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--paper);
+    position: relative;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.42em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 60px;
+  }
+  .hero-eyebrow .hero-phi-mark {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--gold-deep);
+    letter-spacing: 0;
+    margin-right: 6px;
+    vertical-align: -2px;
+  }
+  .baseline {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .baseline-line-1 {
+    font-style: italic;
+    font-size: clamp(4rem, 13vw, 9rem);
+    color: var(--gold-deep);
+    display: block;
+  }
+  .baseline-line-2 {
+    font-style: italic;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    color: var(--navy);
+    display: block;
+    margin-top: 8px;
+  }
+  .baseline-sub {
+    margin-top: 60px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.45rem;
+    color: var(--ink-muted);
+    font-weight: 400;
+    max-width: 680px;
+    line-height: 1.5;
+  }
+  .baseline-product {
+    margin-top: 40px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.42em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .baseline-product strong {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--gold-deep);
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 500;
+  }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.32em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .scroll-indicator:hover { opacity: 1; }
+  .scroll-indicator::after {
+    content: '↓';
+    display: block;
+    margin-top: 8px;
+    font-size: 1rem;
+    animation: scroll-bounce 2s ease-in-out infinite;
+  }
+  @keyframes scroll-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════ */
+  /* SECTION GÉNÉRIQUE                                                        */
+  /* ════════════════════════════════════════════════════════════════════════ */
+  .section {
+    padding: 120px 48px;
+    border-top: 1px solid var(--rule);
+  }
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.42em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 22px;
+    text-align: center;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    margin-bottom: 28px;
+    text-align: center;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-title em { font-style: italic; color: var(--gold-deep); }
+  .section-rule {
+    width: 80px;
+    height: 1.5px;
+    background: var(--gold);
+    margin: 0 auto 50px;
+  }
+  .section-lede {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    max-width: 720px;
+    margin: 0 auto 50px;
+    text-align: center;
+    font-weight: 400;
+  }
+  .section-body {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    color: var(--ink);
+    line-height: 1.7;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .section-body p { margin-bottom: 18px; }
+  .section-body strong { color: var(--navy); font-weight: 600; }
+
+  /* ════════════════════════════════════════════════════════════════════════ */
+  /* SECTION SOMBRE                                                           */
+  /* ════════════════════════════════════════════════════════════════════════ */
+  .section-dark {
+    background: var(--navy);
+    color: var(--paper);
+  }
+  .section-dark .section-title { color: var(--paper); }
+  .section-dark .section-title em { color: var(--gold-light); }
+  .section-dark .section-eyebrow { color: var(--gold-light); }
+  .section-dark .section-lede {
+    color: rgba(250, 250, 247, 0.75);
+  }
+  .section-dark .section-body { color: rgba(250, 250, 247, 0.85); }
+  .section-dark .section-body strong { color: var(--gold-light); }
+
+  /* ════════════════════════════════════════════════════════════════════════ */
+  /* TABLEAU COMPARATIF                                                       */
+  /* ════════════════════════════════════════════════════════════════════════ */
+  .comparison {
+    margin-top: 40px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .comp-row {
+    display: grid;
+    grid-template-columns: 2fr 1.3fr 1.3fr;
+    gap: 1px;
+    background: var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .comp-row + .comp-row { margin-top: 1px; }
+  .comp-cell {
+    padding: 22px 24px;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .comp-row.comp-head .comp-cell {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 24px;
+  }
+  .comp-row.comp-head .comp-cell-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .comp-row.comp-head .comp-cell-name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.45rem;
+    color: var(--paper);
+    font-weight: 500;
+  }
+  .comp-row.comp-head .comp-cell-name em {
+    color: var(--gold-light);
+  }
+  .comp-row.comp-head .comp-criterion {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .comp-criterion {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--navy);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .comp-value {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .comp-value-signal { color: var(--ink-muted); }
+  .comp-value-phi {
+    color: var(--gold-deep);
+    font-weight: 500;
+  }
+  .comp-symbol {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-right: 8px;
+    vertical-align: -3px;
+    line-height: 1;
+  }
+  .comp-symbol-yes { color: var(--gold-deep); }
+  .comp-symbol-no { color: var(--ink-muted); opacity: 0.7; }
+  .comp-symbol-half { color: var(--gold-deep); opacity: 0.6; }
+
+  @media (max-width: 720px) {
+    .comparison { margin-top: 20px; }
+    .comp-row, .comp-row.comp-head {
+      grid-template-columns: 1fr;
+    }
+    .comp-cell { padding: 16px 18px; }
+    .comp-row.comp-head .comp-cell-name { font-size: 1.2rem; }
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════ */
+  /* SCHÉMA SIGNAL VS BRUIT                                                   */
+  /* ════════════════════════════════════════════════════════════════════════ */
+  .schema-noise {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin: 60px auto;
+    max-width: 920px;
+  }
+  .schema-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 36px 30px;
+    text-align: center;
+  }
+  .schema-card-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.32em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .schema-card-title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--navy);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .schema-card-title em.gold { color: var(--gold-deep); }
+  .schema-svg {
+    width: 100%;
+    max-width: 280px;
+    height: 80px;
+    margin: 0 auto 24px;
+    display: block;
+  }
+  .schema-card-verdict {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 12px;
+  }
+  .schema-card-verdict.bad { color: var(--ink-muted); }
+  .schema-card-verdict.good { color: var(--gold-deep); }
+  @media (max-width: 720px) {
+    .schema-noise { grid-template-columns: 1fr; gap: 20px; }
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════ */
+  /* TROIS CARDS — PÉDAGOGIE ASÉMANTICITÉ                                     */
+  /* ════════════════════════════════════════════════════════════════════════ */
+  .triade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .triade-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 36px 28px;
+    text-align: center;
+  }
+  .triade-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.32em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .triade-title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .triade-text {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+  @media (max-width: 720px) {
+    .triade { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════ */
+  /* BLACKBOX — SCHÉMA PROMESSE VS PREUVE                                     */
+  /* ════════════════════════════════════════════════════════════════════════ */
+  .blackbox-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin: 60px auto;
+    max-width: 920px;
+  }
+  .bb-card {
+    padding: 40px 32px;
+    border-radius: 2px;
+    text-align: center;
+  }
+  .bb-card-left {
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+  }
+  .bb-card-right {
+    background: var(--navy);
+    color: var(--paper);
+  }
+  .bb-card-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .bb-card-left .bb-card-eyebrow { color: var(--ink-muted); }
+  .bb-card-right .bb-card-eyebrow { color: var(--gold-light); }
+  .bb-card-title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.7rem;
+    line-height: 1.25;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .bb-card-left .bb-card-title { color: var(--navy); }
+  .bb-card-right .bb-card-title { color: var(--paper); }
+  .bb-card-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+  .bb-card-left .bb-card-text { color: var(--ink-muted); }
+  .bb-card-right .bb-card-text { color: rgba(250, 250, 247, 0.78); }
+  .bb-card-right .bb-card-text strong {
+    color: var(--gold-light);
+    font-style: italic;
+    font-weight: 500;
+  }
+  @media (max-width: 720px) {
+    .blackbox-compare { grid-template-columns: 1fr; gap: 16px; }
+    .bb-card { padding: 28px 22px; }
+  }
+
+  /* ════════════════════════════════════════════════════════════════════════ */
+  /* CTA FINAL                                                                */
+  /* ════════════════════════════════════════════════════════════════════════ */
+  .final-cta {
+    background: var(--navy);
+    padding: 110px 48px;
+    text-align: center;
+    border-top: 1px solid var(--rule);
+  }
+  .final-cta-inner { max-width: 720px; margin: 0 auto; }
+  .final-cta-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.42em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 22px;
+  }
+  .final-cta-title {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 500;
+    color: var(--paper);
+    line-height: 1.2;
+    margin-bottom: 22px;
+  }
+  .final-cta-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .final-cta-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(250, 250, 247, 0.7);
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+  .final-cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    padding: 16px 36px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .final-cta-btn:hover { background: var(--gold-light); }
+
+  /* ════════════════════════════════════════════════════════════════════════ */
+  /* FOOTER                                                                   */
+  /* ════════════════════════════════════════════════════════════════════════ */
+  .footer {
+    background: var(--navy-deep);
+    color: rgba(255, 255, 255, 0.75);
+    padding: 70px 48px 40px;
+  }
+  .footer-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+  .footer-phi {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 3.5rem;
+    color: var(--gold);
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .footer-line {
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 14px;
+  }
+  .footer-baseline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+  .footer-sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: rgba(226, 200, 122, 0.75);
+    margin-bottom: 40px;
+  }
+  .footer-meta {
+    border-top: 1px solid rgba(200, 168, 75, 0.15);
+    padding-top: 28px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.4);
+    line-height: 1.8;
+  }
+  .footer-meta strong { color: var(--gold-light); font-weight: 500; }
+  @media (max-width: 720px) {
+    .footer { padding: 50px 24px 30px; }
+    .footer-phi { font-size: 2.8rem; }
+    .section { padding: 80px 24px; }
+    .hero { padding: 100px 24px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- TOP ACTIONS                                                              -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="top-actions">
+  <a href="index.html" class="top-back">← Accueil</a>
+  <a href="mailto:phi-signature@proton.me" class="top-cta">Contact <span class="phi-cta">Φ</span></a>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- HERO — BASELINE CHOC                                                     -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="hero-phi-mark">Φ</span> Blind · Bientôt
+  </div>
+  <h1 class="baseline">
+    <span class="baseline-line-1">Noise,</span>
+    <span class="baseline-line-2">not Signal.</span>
+  </h1>
+  <p class="baseline-sub">
+    La messagerie qui n'envoie pas de messages.
+  </p>
+  <div class="baseline-product">
+    Un produit de la famille <strong>Φ</strong>
+  </div>
+  <a href="#probleme" class="scroll-indicator">Le problème</a>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- LE PROBLÈME                                                              -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<section class="section section-dark" id="probleme">
+  <div class="section-inner">
+    <div class="section-eyebrow">Ce qu'on ne vous a pas raconté</div>
+    <h2 class="section-title">Vos messages chiffrés <em>ne sont plus en sécurité.</em></h2>
+    <div class="section-rule"></div>
+
+    <div class="section-body">
+      <p>
+        Vous croyez que vos messages Signal, WhatsApp ou Threema sont privés. C'est <strong>partiellement</strong> vrai.
+      </p>
+      <p>
+        Le chiffrement de bout-en-bout protège le contenu pendant le transport. Mais une fois arrivé sur votre téléphone, le message est déchiffré dans l'application — et il s'affiche à l'écran. À ce moment-là, tout ce qui s'affiche peut être lu par les agents d'intelligence artificielle intégrés à votre système d'exploitation.
+      </p>
+      <p>
+        <strong>Apple Intelligence</strong>, <strong>Google Gemini</strong>, <strong>Microsoft Copilot</strong>. Tous s'exécutent dans l'espace utilisateur de l'OS. Tous peuvent lire ce que vos applications affichent — y compris vos messageries supposément privées. C'est leur fonction.
+      </p>
+      <p>
+        Ce n'est pas une supposition marketing. C'est une propriété architecturale : un agent IA intégré au système d'exploitation a, par définition, accès à ce que les applications affichent à cet OS.
+      </p>
+    </div>
+
+    <div class="section-body">
+      <p>
+        Autrement dit : le chiffrement de bout-en-bout, sur lequel reposait toute la promesse de confidentialité depuis dix ans, est devenu une protection théorique. Mathématiquement intacte. Pratiquement contournée dès le moment de la lecture.
+      </p>
+      <p>
+        Φ Blind est la réponse à ce nouveau monde.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- LA SOLUTION — ASÉMANTICITÉ                                               -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<section class="section" id="solution">
+  <div class="section-inner">
+    <div class="section-eyebrow">La réponse — l'asémanticité</div>
+    <h2 class="section-title">Vos messages <em>ne ressemblent à rien.</em></h2>
+    <div class="section-rule"></div>
+    <p class="section-lede">
+      Pas de chiffrement à craquer plus tard. Pas de métadonnées à corréler. Pas de signature à reconnaître. Du bruit pur — mathématiquement indistinguable du trafic ambiant.
+    </p>
+
+    <div class="schema-noise">
+
+      <div class="schema-card">
+        <div class="schema-card-label">Une messagerie classique</div>
+        <div class="schema-card-title">Un <em class="gold">signal</em> détectable</div>
+        <svg class="schema-svg" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 40 Q 20 10, 40 40 T 80 40 T 120 40 T 160 40 T 200 40 T 240 40 T 280 40"
+                fill="none" stroke="#8b6914" stroke-width="2"/>
+        </svg>
+        <div class="schema-card-verdict bad">Reconnaissable · Filtrable · Attaquable</div>
+      </div>
+
+      <div class="schema-card">
+        <div class="schema-card-label">Φ Blind</div>
+        <div class="schema-card-title">Du <em class="gold">bruit</em> indistinguable</div>
+        <svg class="schema-svg" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="#8b6914" stroke-width="1.5" fill="none">
+            <line x1="5" y1="40" x2="5" y2="22"/>
+            <line x1="12" y1="40" x2="12" y2="55"/>
+            <line x1="19" y1="40" x2="19" y2="18"/>
+            <line x1="26" y1="40" x2="26" y2="48"/>
+            <line x1="33" y1="40" x2="33" y2="28"/>
+            <line x1="40" y1="40" x2="40" y2="62"/>
+            <line x1="47" y1="40" x2="47" y2="14"/>
+            <line x1="54" y1="40" x2="54" y2="52"/>
+            <line x1="61" y1="40" x2="61" y2="32"/>
+            <line x1="68" y1="40" x2="68" y2="58"/>
+            <line x1="75" y1="40" x2="75" y2="20"/>
+            <line x1="82" y1="40" x2="82" y2="46"/>
+            <line x1="89" y1="40" x2="89" y2="26"/>
+            <line x1="96" y1="40" x2="96" y2="65"/>
+            <line x1="103" y1="40" x2="103" y2="16"/>
+            <line x1="110" y1="40" x2="110" y2="50"/>
+            <line x1="117" y1="40" x2="117" y2="30"/>
+            <line x1="124" y1="40" x2="124" y2="60"/>
+            <line x1="131" y1="40" x2="131" y2="22"/>
+            <line x1="138" y1="40" x2="138" y2="54"/>
+            <line x1="145" y1="40" x2="145" y2="18"/>
+            <line x1="152" y1="40" x2="152" y2="44"/>
+            <line x1="159" y1="40" x2="159" y2="28"/>
+            <line x1="166" y1="40" x2="166" y2="58"/>
+            <line x1="173" y1="40" x2="173" y2="20"/>
+            <line x1="180" y1="40" x2="180" y2="50"/>
+            <line x1="187" y1="40" x2="187" y2="32"/>
+            <line x1="194" y1="40" x2="194" y2="62"/>
+            <line x1="201" y1="40" x2="201" y2="14"/>
+            <line x1="208" y1="40" x2="208" y2="46"/>
+            <line x1="215" y1="40" x2="215" y2="26"/>
+            <line x1="222" y1="40" x2="222" y2="56"/>
+            <line x1="229" y1="40" x2="229" y2="22"/>
+            <line x1="236" y1="40" x2="236" y2="52"/>
+            <line x1="243" y1="40" x2="243" y2="18"/>
+            <line x1="250" y1="40" x2="250" y2="48"/>
+            <line x1="257" y1="40" x2="257" y2="30"/>
+            <line x1="264" y1="40" x2="264" y2="60"/>
+            <line x1="271" y1="40" x2="271" y2="24"/>
+            <line x1="278" y1="40" x2="278" y2="54"/>
+          </g>
+        </svg>
+        <div class="schema-card-verdict good">Invisible · Indistinguable · Inattaquable</div>
+      </div>
+
+    </div>
+
+    <div class="triade">
+
+      <div class="triade-card">
+        <div class="triade-num">① Sur le réseau</div>
+        <h3 class="triade-title">Personne ne sait que vous parlez.</h3>
+        <p class="triade-text">
+          Un opérateur, un fournisseur d'accès, un État qui surveillerait les flux — aucun ne peut distinguer une conversation Φ Blind du bruit d'internet. On ne filtre pas ce qu'on ne voit pas.
+        </p>
+      </div>
+
+      <div class="triade-card">
+        <div class="triade-num">② Dans votre téléphone</div>
+        <h3 class="triade-title">Aucune IA ne peut les lire.</h3>
+        <p class="triade-text">
+          Le déchiffrement n'a lieu que dans l'enclave matérielle — Apple Secure Enclave, Samsung StrongBox, ARM TrustZone. Une zone du processeur isolée de l'OS, par construction du silicium. Apple Intelligence, Gemini, Copilot s'exécutent dans l'espace OS. Pas dans l'enclave. Seuls vos yeux voient.
+        </p>
+      </div>
+
+      <div class="triade-card">
+        <div class="triade-num">③ Face au quantique</div>
+        <h3 class="triade-title">Aucun ordinateur ne pourra jamais les casser.</h3>
+        <p class="triade-text">
+          Cassez un message en 2035 ? Possible si c'est un signal détectable. Mais on n'attaque pas du bruit — il n'y a rien à attaquer. Le post-quantique de Φ Blind est natif, pas ajouté en couche.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- TABLEAU COMPARATIF                                                       -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<section class="section" id="comparaison" style="background: var(--paper-soft);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Comparaison frontale</div>
+    <h2 class="section-title">Là où Signal s'arrête, <em>Φ Blind commence.</em></h2>
+    <div class="section-rule"></div>
+    <p class="section-lede">
+      Signal est solide. C'est le meilleur de sa génération. Mais sa génération s'arrête au seuil de la nôtre.
+    </p>
+
+    <div class="comparison">
+
+      <div class="comp-row comp-head">
+        <div class="comp-cell">
+          <div class="comp-cell-label">Critère</div>
+          <div class="comp-criterion">Ce qui compte en 2026</div>
+        </div>
+        <div class="comp-cell">
+          <div class="comp-cell-label">Référence du marché</div>
+          <div class="comp-cell-name">Signal</div>
+        </div>
+        <div class="comp-cell">
+          <div class="comp-cell-label">L'invention française</div>
+          <div class="comp-cell-name"><em>Φ Blind</em></div>
+        </div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell"><div class="comp-criterion">Chiffrement de bout-en-bout</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-signal"><span class="comp-symbol comp-symbol-yes">✓</span>Oui</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-phi"><span class="comp-symbol comp-symbol-yes">✓</span>Oui</div></div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell"><div class="comp-criterion">Trafic détectable comme messagerie</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-signal"><span class="comp-symbol comp-symbol-yes">✓</span>Oui — signature réseau reconnaissable</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-phi"><span class="comp-symbol comp-symbol-no">✗</span>Non — indistinguable du bruit</div></div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell"><div class="comp-criterion">Métadonnées « qui parle à qui »</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-signal"><span class="comp-symbol comp-symbol-yes">✓</span>Visibles côté serveur</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-phi"><span class="comp-symbol comp-symbol-no">✗</span>Aucune</div></div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell"><div class="comp-criterion">Lisible par les agents IA de l'OS</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-signal"><span class="comp-symbol comp-symbol-half">⚠</span>Potentiellement — après déchiffrement à l'écran</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-phi"><span class="comp-symbol comp-symbol-no">✗</span>Non — lecture en enclave matérielle</div></div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell"><div class="comp-criterion">Preuve cryptographique d'effacement</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-signal"><span class="comp-symbol comp-symbol-no">✗</span>Promesse, pas preuve</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-phi"><span class="comp-symbol comp-symbol-yes">✓</span>Oui — BLACKBOX (FR 2600204)</div></div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell"><div class="comp-criterion">Résistance post-quantique</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-signal"><span class="comp-symbol comp-symbol-half">⚠</span>Ajoutée en couche en 2023 (PQXDH)</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-phi"><span class="comp-symbol comp-symbol-yes">✓</span>Native de conception</div></div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell"><div class="comp-criterion">Souveraineté juridique</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-signal"><span class="comp-symbol comp-symbol-no">⚐</span>Fondation américaine</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-phi"><span class="comp-symbol comp-symbol-yes">⚐</span>Brevets et entité françaises</div></div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell"><div class="comp-criterion">Identifiant requis</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-signal"><span class="comp-symbol comp-symbol-half">⚠</span>Numéro de téléphone ou pseudo</div></div>
+        <div class="comp-cell"><div class="comp-value comp-value-phi"><span class="comp-symbol comp-symbol-yes">✓</span>Identité cryptographique, sans téléphone ni email</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- BLACKBOX                                                                 -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<section class="section section-dark" id="blackbox">
+  <div class="section-inner">
+    <div class="section-eyebrow">Une autre première mondiale</div>
+    <h2 class="section-title"><em>BLACKBOX</em> — l'effacement prouvé.</h2>
+    <div class="section-rule"></div>
+    <p class="section-lede">
+      Sur Signal, vous pouvez envoyer en mode « vu une fois ». Le message disparaît chez l'autre — c'est ce que l'application vous dit. Vous lui faites confiance.
+    </p>
+
+    <div class="blackbox-compare">
+
+      <div class="bb-card bb-card-left">
+        <div class="bb-card-eyebrow">Les autres messageries</div>
+        <h3 class="bb-card-title">Une promesse.</h3>
+        <p class="bb-card-text">
+          « Le message s'effacera chez votre correspondant. » L'application le dit. Aucune preuve technique ne le démontre. Aucune vérification n'est possible.
+        </p>
+      </div>
+
+      <div class="bb-card bb-card-right">
+        <div class="bb-card-eyebrow">Avec BLACKBOX dans Φ Blind</div>
+        <h3 class="bb-card-title">Une preuve.</h3>
+        <p class="bb-card-text">
+          Vous recevez une <strong>preuve cryptographique</strong> que le message a bien été effacé chez l'autre. Mathématique. Vérifiable. Pas négociable. Le message a existé. Il n'existe plus. C'est prouvé.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="section-body" style="text-align: center; max-width: 640px; margin: 40px auto 0;">
+      <p>
+        BLACKBOX combine double contrôle, restitution unique, et effacement avec attestation cryptographique. Le destinataire ne peut pas mentir à l'émetteur sur le devenir du message — l'application elle-même ne peut pas mentir. C'est le rôle de la preuve.
+      </p>
+      <p>
+        Breveté en France · <strong>FR 2600204</strong>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- CTA FINAL                                                                -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<section class="final-cta" id="contact">
+  <div class="final-cta-inner">
+    <div class="final-cta-eyebrow">Φ Blind · Bientôt disponible</div>
+    <h2 class="final-cta-title">
+      Vous voulez <em>en savoir plus.</em>
+    </h2>
+    <p class="final-cta-text">
+      Φ Blind sera disponible sur iPhone et Android. Pour être tenu informé du lancement, pour une présentation détaillée, ou pour explorer les usages professionnels de l'asémanticité — contactez-nous.
+    </p>
+    <a href="mailto:phi-signature@proton.me?subject=Φ%20Blind%20-%20Information" class="final-cta-btn">
+      Nous contacter
+    </a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- FOOTER                                                                   -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-phi">Φ</div>
+    <div class="footer-line"></div>
+    <div class="footer-baseline">La signature mathématique</div>
+    <div class="footer-sub">de votre vie numérique</div>
+    <div class="footer-meta">
+      <strong>PHI SAS</strong> · filiale d'AION ASEMANTIX · phi-signature@proton.me<br>
+      Procédés brevetés · Inline-Offline® marque déposée · Harvest now, decrypt never™<br>
+      © 2026 — Tous droits réservés
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
